@@ -1,5 +1,22 @@
 do $$
 begin
+
+drop table if exists dim_ranges;
+drop table if exists dim_vendors;
+drop table if exists dim_category;
+drop table if exists dim_product;
+drop table if exists dim_personnel;
+drop table if exists dim_transtype;
+drop table if exists dim_storage;
+
+drop sequence if exists seq_dim_ranges;
+drop sequence if exists seq_dim_vendors;
+drop sequence if exists seq_dim_category;
+drop sequence if exists seq_dim_product;
+drop sequence if exists seq_dim_personnel;
+drop sequence if exists seq_dim_transtype;
+drop sequence if exists seq_dim_storage;
+
 create sequence seq_dim_ranges;
 
 -- РЕСУРСЫ единицы измерения
@@ -51,12 +68,9 @@ create table dim_product
 	-- внутренний код
 	id bigint primary key default nextval('public.seq_dim_product'),
 	external_id bigint,
-	productid bigint,
 	product_name text,
 	category_id bigint,
 	category_name text,
-	size_id bigint,
-	size_name text,
 	-- дата добавления
 	date_add timestamp default now()
 );
@@ -74,20 +88,6 @@ create table dim_personnel
 	date_add timestamp default now()
 );
 
--- тип действий
-create sequence seq_dim_transtype;
-
-create table dim_transtype
-(
-	-- внутренний код
-	id bigint primary key default nextval('public.seq_dim_transtype'),
-	external_id bigint,
-	transgroupid bigint,
-	transtype_name text,
-	-- дата добавления
-	date_add timestamp default now()
-);
-
 -- склад
 create sequence seq_dim_storage;
 
@@ -96,13 +96,7 @@ create table dim_storage
 	-- внутренний код
 	id bigint primary key default nextval('public.seq_dim_storage'),
 	external_id bigint,
-	productid bigint,
-	product_name text,
-	vendor_id bigint,
-	vendor_name text,
-	product_count decimal(10,4),
-	range_id bigint,
-	range_name text,
+	name text,
 	-- дата добавления
 	date_add timestamp default now()
 );
