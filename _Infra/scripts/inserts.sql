@@ -308,11 +308,11 @@ insert into dim_category(external_id, name, parent_id) values ('373','Бонус
 
 -- продукты
 -- показываю первые 5, так как больше 1000 записей
-insert into dim_product(external_id, productid, product_name, category_id, category_name, size_id, size_name) values ('4337','1204073','Бананы','200','Овощи фрукты','42','кг');
-insert into dim_product(external_id, productid, product_name, category_id, category_name, size_id, size_name) values ('4338','1640465','Киви','200','Овощи фрукты','42','кг');
-insert into dim_product(external_id, productid, product_name, category_id, category_name, size_id, size_name) values ('4339','8042558','Лимоны','200','Овощи фрукты','42','кг');
-insert into dim_product(external_id, productid, product_name, category_id, category_name, size_id, size_name) values ('4340','8984333','Капуста','200','Овощи фрукты','42','кг');
-insert into dim_product(external_id, productid, product_name, category_id, category_name, size_id, size_name) values ('4341','7054405','Лук репчатый','200','Овощи фрукты','42','кг');
+insert into dim_product(external_id, product_name, category_id, category_name) values ('4337','Бананы','200','Овощи фрукты');
+insert into dim_product(external_id, product_name, category_id, category_name) values ('4338','Киви','200','Овощи фрукты');
+insert into dim_product(external_id, product_name, category_id, category_name) values ('4339','Лимоны','200','Овощи фрукты');
+insert into dim_product(external_id, product_name, category_id, category_name) values ('4340','Капуста','200','Овощи фрукты');
+insert into dim_product(external_id, product_name, category_id, category_name) values ('4341','Лук репчатый','200','Овощи фрукты');
 
 -- сотрудники
 insert into dim_personnel(external_id, fullname) values ('897',' Администратор Barnet ');
@@ -425,81 +425,6 @@ insert into dim_personnel(external_id, fullname) values ('1064','Яременк�
 insert into dim_personnel(external_id, fullname) values ('1065','Путина Екатерина ');
 insert into dim_personnel(external_id, fullname) values ('1066','ЯРМАТОВА Зара ');
 
--- тип действий
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('14','14','Rent');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('15','15','Lottery');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('101','1','PLU Sales');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('102','1','Refund');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('103','1','RA');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('104','1','PO');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('105','1','Singles');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('111','1','Списание по себестоимости');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('112','1','Выпуск готовой продукции');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('201','2','Payment');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('211','2','Cash');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('212','2','USD');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('213','2','Master Card');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('214','2','Client Card');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('215','2','Debit');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('216','2','Visa');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('217','2','AExspress');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('218','2','Change');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('221','2','$5');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('222','2','$10');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('223','2','$20');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('224','2','$50');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('225','2','$100');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('301','3','Login');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('302','3','Receipt on/off');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('303','3','Cancel');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('304','3','Void');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('305','3','The End of Day');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('306','3','Exit');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('307','3','Customer ID');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('308','3','Search');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('309','3','Clear');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('310','3','Reports');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('311','3','No Sale');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('312','3','Receipt print');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('313','3','.00');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('314','3','.');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('315','3','Receipt Not Active');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('320','3','Digits');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('330','3','<-');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('331','3','->');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('332','3','esc');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('333','3','Backspace');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('334','3','Delete');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('335','3','Line Up');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('336','3','Line Down');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('337','3','Page Up');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('338','3','Page Down');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('339','3','Menu');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('341','3','Letters');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('381','3','Financial Report');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('382','3','Category  Report');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('383','3','Product   Report');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('384','3','Hourly    Report');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('385','3','Journal   Report');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('401','4','Quantity');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('402','4','Hold/Recall');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('403','4','New  Set of Transactions');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('404','4','Help');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('405','4','Setup Keyboard');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('406','4','GST Shift');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('407','4','PST Shift');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('408','4','Change');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('409','4','Price');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('410','4','Discount');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('411','4','Find Receipt');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('412','4','Change Keyboard');
-insert into dim_transtype(external_id, transgroupid, transtype_name) values ('501','5','Total');
-
 -- склад
--- показываю первые 5, так как больше 10000 записей
-insert into dim_storage(external_id, productid, product_name, vendor_id, vendor_name, product_count, range_id, range_name) values ('5902750','4339','Лимоны','107','Овощи','0.1700','42','кг');
-insert into dim_storage(external_id, productid, product_name, vendor_id, vendor_name, product_count, range_id, range_name) values ('5886872','4339','Лимоны','107','Овощи','0.2200','42','кг');
-insert into dim_storage(external_id, productid, product_name, vendor_id, vendor_name, product_count, range_id, range_name) values ('5876365','4339','Лимоны','107','Овощи','0.3650','42','кг');
-insert into dim_storage(external_id, productid, product_name, vendor_id, vendor_name, product_count, range_id, range_name) values ('5862296','4339','Лимоны','107','Овощи','0.3800','42','кг');
-insert into dim_storage(external_id, productid, product_name, vendor_id, vendor_name, product_count, range_id, range_name) values ('5419437','4339','Лимоны','204','Командор','0.2680','42','кг');
+insert into dim_storage(external_id, company_id, name) values ('41','6','Склад');
 end $$;
