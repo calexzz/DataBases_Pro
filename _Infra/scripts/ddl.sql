@@ -96,6 +96,7 @@ create table dim_storage
 	-- внутренний код
 	id bigint primary key default nextval('public.seq_dim_storage'),
 	external_id bigint,
+	company_id bigint,
 	name text,
 	-- дата добавления
 	date_add timestamp default now()
