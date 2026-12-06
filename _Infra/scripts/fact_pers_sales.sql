@@ -81,6 +81,7 @@ begin
 			employee_id bigint not null,
 			job_id bigint not null,
 			working_hours decimal(18,2) not null,
+			amount decimal(14,2) not null,
 			time_id bigint not null
 		);
 
@@ -89,6 +90,7 @@ begin
 		comment on column fact_personnel.employee_id is 'Код сотрудника';
 		comment on column fact_personnel.job_id is 'Код должности';
 		comment on column fact_personnel.working_hours is 'Количество отработанных часов';
+		comment on column fact_personnel.amount is 'Сумма выплаченной зарплаты';
 		comment on column fact_personnel.time_id is 'Код временного отрезка';
 	end;
 
