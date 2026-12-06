@@ -433,4 +433,7 @@ insert into dim_jobs(external_id, job_title) values ('780008','Оператор,
 insert into dim_jobs(external_id, job_title) values ('7191957','Повар');
 insert into dim_jobs(external_id, job_title) values ('8166862','Администратор');
 insert into dim_jobs(external_id, job_title) values ('9143804','Технический работник');
+
+-- компании
+insert into dim_company(external_id, company_name) values ('6','ИП Лукьянова Анастасия Игоревна');
 end $$;
