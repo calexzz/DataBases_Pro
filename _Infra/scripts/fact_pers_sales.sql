@@ -16,6 +16,7 @@ begin
 		create table fact_sales
 		(
 			id bigint primary key default nextval('public.seq_fact_sales'),
+			company_id bigint not null,
 			storage_id bigint not null,
 			product_id bigint not null,
 			category_group_id bigint not null,
@@ -27,6 +28,7 @@ begin
 		);
 		comment on table fact_sales is 'Факты продаж';
 		comment on column fact_sales.id is 'Код';
+		comment on column fact_sales.company_id is 'Код компании';
 		comment on column fact_sales.storage_id is 'Код склада';
 		comment on column fact_sales.product_id is 'Код номенклатуры';
 		comment on column fact_sales.category_group_id is 'Код группы номенклатуры';
@@ -38,6 +40,9 @@ begin
 	end;
 
 	begin
+		alter table fact_sales add constraint fk_fact_sales_company
+			foreign key (company_id) references dim_company(id);
+			
 		alter table fact_sales add constraint fk_fact_sales_storage
 			foreign key (storage_id) references dim_storage(id);
 			
@@ -56,6 +61,7 @@ begin
 		alter table fact_sales add constraint fk_fact_sales_time
 			foreign key (time_id) references dim_time(id);
 	
+		comment on constraint fk_fact_sales_company on fact_sales is 'Связь с ресурсом "Компании"';
 		comment on constraint fk_fact_sales_storage on fact_sales is 'Связь с ресурсом "Склады"';
 		comment on constraint fk_fact_sales_product on fact_sales is 'Связь с ресурсом "Номенклатура"';
 		comment on constraint fk_fact_sales_category_group on fact_sales is 'Связь с ресурсом "Категории"';
