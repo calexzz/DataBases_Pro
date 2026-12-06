@@ -81,3 +81,17 @@ select 'insert into dim_storage(external_id, company_id, name) values ('''
 + cast(t1.[description] as varchar(max)) + ''');' 
 as [sql]
 from storages t1
+
+-- должности
+select 'insert into dim_jobs(external_id, job_name) values (''' 
++ cast(JobID as varchar(max)) + ''','''
++ cast(JobTitle as varchar(max)) + ''');' 
+as [sql]
+from (
+	select distinct JobID, JobTitle
+    from vw_BarnetPortal_ExportList
+    where PreviewGroupType = 'Cash'
+    and PaymentTypeID in (386, 387)
+    and JobID <> 0
+    and JobTitle <> ''
+) t
