@@ -73,6 +73,7 @@ begin
 		(
 			id bigint primary key default nextval('public.seq_fact_personnel'),
 			employee_id bigint not null,
+			job_id bigint not null,
 			working_hours decimal(18,2) not null,
 			time_id bigint not null
 		);
@@ -80,6 +81,7 @@ begin
 		comment on table fact_personnel is 'Факты персонала';
 		comment on column fact_personnel.id is 'Код';
 		comment on column fact_personnel.employee_id is 'Код сотрудника';
+		comment on column fact_personnel.job_id is 'Код должности';
 		comment on column fact_personnel.working_hours is 'Количество отработанных часов';
 		comment on column fact_personnel.time_id is 'Код временного отрезка';
 	end;
@@ -87,11 +89,15 @@ begin
 	begin
 		alter table fact_personnel add constraint fk_fact_personnel_employee
 			foreign key (employee_id) references dim_personnel(id);
+			
+		alter table fact_personnel add constraint fk_fact_personnel_job
+			foreign key (job_id) references dim_jobs(id);
 
 		alter table fact_personnel add constraint fk_fact_personnel_time
 			foreign key (time_id) references dim_time(id);
 
 		comment on constraint fk_fact_personnel_employee on fact_personnel is 'Связь с ресурсом "Персонал"';
+		comment on constraint fk_fact_personnel_job on fact_personnel is 'Связь с ресурсом "Должности"';
 		comment on constraint fk_fact_personnel_time on fact_personnel is 'Связь с ресурсом "Время"';
 	end;
 
