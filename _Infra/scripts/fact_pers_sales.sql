@@ -23,7 +23,6 @@ begin
 			size_id bigint not null,
 			quantity decimal(10,4) not null,
 			amount decimal(14,2) not null,
-			date_add timestamp default now(),
 			time_id bigint not null
 		);
 		comment on table fact_sales is 'Факты продаж';
@@ -35,7 +34,6 @@ begin
 		comment on column fact_sales.size_id is 'Код единицы измерения';
 		comment on column fact_sales.quantity is 'Количество';
 		comment on column fact_sales.amount is 'Сумма';
-		comment on column fact_sales.date_add is 'Дата вставки';
 		comment on column fact_sales.time_id is 'Код временного отрезка';
 	end;
 
@@ -76,15 +74,13 @@ begin
 			id bigint primary key default nextval('public.seq_fact_personnel'),
 			employee_id bigint not null,
 			working_hours decimal(18,2) not null,
-			date_add timestamp default now(),
 			time_id bigint not null
 		);
 
 		comment on table fact_personnel is 'Факты персонала';
 		comment on column fact_personnel.id is 'Код';
 		comment on column fact_personnel.employee_id is 'Код сотрудника';
-		comment on column fact_personnel.working_hours is 'Продолжительность смены';
-		comment on column fact_personnel.date_add is 'Дата вставки';
+		comment on column fact_personnel.working_hours is 'Количество отработанных часов';
 		comment on column fact_personnel.time_id is 'Код временного отрезка';
 	end;
 
