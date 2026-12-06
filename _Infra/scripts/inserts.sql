@@ -427,4 +427,13 @@ insert into dim_personnel(external_id, fullname) values ('1066','ЯРМАТОВ�
 
 -- склад
 insert into dim_storage(external_id, company_id, name) values ('41','6','Склад');
+
+-- должности
+insert into dim_jobs(external_id, job_title) values ('780008','Оператор, бармен');
+insert into dim_jobs(external_id, job_title) values ('7191957','Повар');
+insert into dim_jobs(external_id, job_title) values ('8166862','Администратор');
+insert into dim_jobs(external_id, job_title) values ('9143804','Технический работник');
+
+-- компании
+insert into dim_company(external_id, company_name) values ('6','ИП Лукьянова Анастасия Игоревна');
 end $$;
