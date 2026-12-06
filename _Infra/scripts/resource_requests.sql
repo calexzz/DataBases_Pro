@@ -83,7 +83,7 @@ as [sql]
 from storages t1
 
 -- должности
-select 'insert into dim_jobs(external_id, job_name) values (''' 
+select 'insert into dim_jobs(external_id, job_title) values (''' 
 + cast(JobID as varchar(max)) + ''','''
 + cast(JobTitle as varchar(max)) + ''');' 
 as [sql]
